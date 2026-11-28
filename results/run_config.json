@@ -1,0 +1,11 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "out": "results",
+  "batch_size": 16,
+  "n_train": 128,
+  "n_val": 32,
+  "seed": 0,
+  "limit": null,
+  "dtype": "torch.bfloat16",
+  "device": "cuda"
+}

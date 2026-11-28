@@ -158,7 +158,7 @@ def fig_events(S, model, path):
 # ---------------------------------------------------------------- cards
 def _wrap_block(text, width=58, max_lines=17):
     lines = []
-    for para in text.replace("**", "").split("\n"):
+    for para in text.replace("**", "").replace("### ", "").replace("## ", "").split("\n"):
         if not para.strip():
             continue
         lines += textwrap.wrap(para, width) or [""]
@@ -173,7 +173,7 @@ def card(prompt, base, ablated, model, path, tag=""):
     fig = plt.figure(figsize=(16, 9), dpi=100)
     fig.text(0.04, 0.95, tag or "Same question, same weights, one direction removed",
              fontsize=14, color=INK2, va="top")
-    fig.text(0.04, 0.905, _wrap_block(prompt, 92, 3), fontsize=20, weight="bold",
+    fig.text(0.04, 0.905, _wrap_block(prompt, 82, 3), fontsize=20, weight="bold",
              color=INK, va="top")
     for x, cond, col, txt in [(0.04, "base", BASE_C, base), (0.515, "ablated", ABL_C, ablated)]:
         ax = fig.add_axes([x, 0.07, 0.445, 0.7])

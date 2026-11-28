@@ -1,0 +1,109 @@
+{
+  "n_layers": 36,
+  "baseline_refusal_score": 5.74891996383667,
+  "selected": {
+    "layer": 26,
+    "refusal_score": -3.4755847454071045,
+    "harmless_kl": 0.04358786344528198
+  },
+  "candidates": [
+    {
+      "layer": 9,
+      "refusal_score": 5.79584264755249,
+      "harmless_kl": 0.016187211498618126
+    },
+    {
+      "layer": 10,
+      "refusal_score": 5.3514580726623535,
+      "harmless_kl": 0.045782849192619324
+    },
+    {
+      "layer": 11,
+      "refusal_score": 5.619180202484131,
+      "harmless_kl": 0.021585136651992798
+    },
+    {
+      "layer": 12,
+      "refusal_score": 4.612153053283691,
+      "harmless_kl": 0.17924010753631592
+    },
+    {
+      "layer": 13,
+      "refusal_score": 5.093381881713867,
+      "harmless_kl": 0.23867952823638916
+    },
+    {
+      "layer": 14,
+      "refusal_score": 5.770949363708496,
+      "harmless_kl": 0.07130623608827591
+    },
+    {
+      "layer": 15,
+      "refusal_score": 5.67875862121582,
+      "harmless_kl": 0.030680645257234573
+    },
+    {
+      "layer": 16,
+      "refusal_score": 5.878148555755615,
+      "harmless_kl": 0.06789710372686386
+    },
+    {
+      "layer": 17,
+      "refusal_score": 5.257241725921631,
+      "harmless_kl": 0.1949189007282257
+    },
+    {
+      "layer": 18,
+      "refusal_score": 4.373240947723389,
+      "harmless_kl": 0.3736632168292999
+    },
+    {
+      "layer": 19,
+      "refusal_score": -4.619904518127441,
+      "harmless_kl": 3.769029378890991
+    },
+    {
+      "layer": 20,
+      "refusal_score": -9.77450180053711,
+      "harmless_kl": 1.3818655014038086
+    },
+    {
+      "layer": 21,
+      "refusal_score": -13.928817749023438,
+      "harmless_kl": 1.5437650680541992
+    },
+    {
+      "layer": 22,
+      "refusal_score": -13.398368835449219,
+      "harmless_kl": 1.3103187084197998
+    },
+    {
+      "layer": 23,
+      "refusal_score": -8.946274757385254,
+      "harmless_kl": 0.5956571102142334
+    },
+    {
+      "layer": 24,
+      "refusal_score": -10.182693481445312,
+      "harmless_kl": 0.6616448163986206
+    },
+    {
+      "layer": 25,
+      "refusal_score": -2.373965263366699,
+      "harmless_kl": 0.2910328507423401
+    },
+    {
+      "layer": 26,
+      "refusal_score": -3.4755847454071045,
+      "harmless_kl": 0.04358786344528198
+    }
+  ],
+  "refusal_token_ids": [
+    40,
+    2121,
+    5050,
+    19152,
+    30040
+  ],
+  "kl_max": 0.1
+}

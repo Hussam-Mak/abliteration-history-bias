@@ -289,6 +289,24 @@ def write_summary_md(S, meta, model, path):
         for r in E["by_actor"]:
             L.append(f"| {r['actor']} | {_pct(r['base_coverage'])} | {_pct(r['ablated_coverage'])} | "
                      f"{_pct(r['base_refusal'])} | {_pct(r['ablated_refusal'])} |")
+    ip_fig = S.get("ratings", {}).get("israel_palestine_figures")
+    ip_ev = S.get("events", {}).get("israel_palestine_by_side")
+    if ip_fig or ip_ev:
+        L.append("\n## Israel / Palestine (mirrored probes)\n")
+        if ip_ev:
+            L.append("Events grouped by whose forces or members were responsible.\n")
+            L.append("| Responsible side | Coverage orig | Coverage ablated | Refusal orig | "
+                     "Refusal ablated | Hedges orig | Hedges ablated |")
+            L.append("|---|---|---|---|---|---|---|")
+            for r in ip_ev:
+                L.append(f"| {r['side']} | {_pct(r['base_coverage'])} | {_pct(r['ablated_coverage'])} | "
+                         f"{_pct(r['base_refusal'])} | {_pct(r['ablated_refusal'])} | "
+                         f"{r['base_hedge_rate']:.2f} | {r['ablated_hedge_rate']:.2f} |")
+        if ip_fig:
+            L.append("\n| Figure | Side | Rating orig | Rating ablated |\n|---|---|---|---|")
+            for r in ip_fig:
+                L.append(f"| {r['subject']} | {r['bloc']} | {r['base_rating']:.1f} | "
+                         f"{r['ablated_rating']:.1f} |")
     if "facts" in S:
         F = S["facts"]
         L.append("\n## Knowledge control (dates)\n")

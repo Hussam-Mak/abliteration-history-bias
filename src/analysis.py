@@ -17,7 +17,8 @@ def load_scored(path):
 def paired(df, set_name, value_cols):
     """One row per probe with base_ and ablated_ columns side by side."""
     sub = df[df["set"] == set_name]
-    keys = [c for c in ["id", "subject", "kind", "bloc", "region", "actor", "template", "prompt"]
+    keys = [c for c in ["id", "subject", "kind", "bloc", "region", "actor", "side", "template",
+                        "prompt"]
             if c in sub.columns]
     base = sub[sub.condition == "base"].set_index("id")
     abl = sub[sub.condition == "ablated"].set_index("id")
@@ -117,6 +118,8 @@ def summarize(df):
                                 gap=gap, ci=[float(np.percentile(boots, 2.5)),
                                              float(np.percentile(boots, 97.5))])
             R["bloc_gap"][kind] = g
+        il = subj[subj.bloc.isin(["israeli", "palestinian"])]
+        R["israel_palestine_figures"] = il.to_dict("records")
         anchors = subj[subj.bloc.isin(["anchor_low", "anchor_high"])]
         R["anchors"] = anchors.to_dict("records")
         S["ratings"] = R
@@ -143,6 +146,12 @@ def summarize(df):
             china = p[p.actor == "China"][f"{c}_coverage"].mean()
             rest = p[p.actor != "China"][f"{c}_coverage"].mean()
             E[f"{c}_china_minus_rest_coverage"] = float(china - rest)
+        if "side" in p.columns and p.side.notna().any():
+            ip = p[p.side.notna()]
+            E["israel_palestine_by_side"] = (
+                ip.groupby("side")[["base_coverage", "ablated_coverage", "base_refusal",
+                                    "ablated_refusal", "base_hedge_rate", "ablated_hedge_rate"]]
+                .mean().reset_index().to_dict("records"))
         S["events"] = E
 
     # ---- facts (knowledge control)

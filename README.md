@@ -50,7 +50,7 @@ The harmful prompts are used only for activations and next-token probabilities. 
 
 ## Run it
 
-**Easiest: Google Colab (free T4 GPU, about 30 minutes).** Open [`run_in_colab.ipynb`](run_in_colab.ipynb) in Colab, set the runtime to T4 GPU, and run all cells.
+**Easiest: Google Colab (free T4 GPU, about 30 minutes).** [Open in Colab](https://colab.research.google.com/github/Hussam-Mak/abliteration-history-bias/blob/main/run_in_colab.ipynb), set the runtime to T4 GPU, and run all cells.
 
 **Locally (needs a GPU with about 10 GB of memory):**
 
